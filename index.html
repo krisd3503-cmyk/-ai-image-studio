@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Image Studio</title>
+<style>
+body {
+  margin: 0;
+  padding: 20px;
+  background: #101522;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+.container {
+  max-width: 500px;
+  margin: auto;
+}
+h1 { text-align: center; }
+.panel {
+  background: #202a3b;
+  padding: 18px;
+  border-radius: 14px;
+  margin-top: 20px;
+}
+input, textarea, button {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 13px;
+  margin-top: 12px;
+  border-radius: 9px;
+}
+textarea { min-height: 100px; }
+button {
+  background: #5578ff;
+  color: white;
+  border: 0;
+  font-weight: bold;
+}
+img {
+  max-width: 100%;
+  border-radius: 10px;
+  margin-top: 15px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>AI Image Studio</h1>
+<div class="panel">
+<h3>Unggah gambar</h3>
+<input type="file" id="photo" accept="image/*">
+<img id="preview" hidden>
+<h3>Instruksi AI</h3>
+<textarea id="prompt" placeholder="Tuliskan instruksi pengeditan gambar..."></textarea>
+<button onclick="createPreview()">CREATE</button>
+<p id="status"></p>
+</div>
+</div>
+<script>
+function createPreview() {
+  const file = document.getElementById("photo").files[0];
+  const prompt = document.getElementById("prompt").value;
+
+  if (!file) {
+    alert("Silakan unggah gambar terlebih dahulu.");
+    return;
+  }
+
+  document.getElementById("status").textContent =
+    "Gambar berhasil dimuat. Hubungkan API AI untuk melakukan pengeditan.";
+}
+document.getElementById("photo").onchange = function() {
+  const file = this.files[0];
+  if (!file) return;
+  const preview = document.getElementById("preview");
+  preview.src = URL.createObjectURL(file);
+  preview.hidden = false;
+};
+</script>
+</body>
+</html>
